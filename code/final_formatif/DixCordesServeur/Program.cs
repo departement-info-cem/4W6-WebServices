@@ -52,7 +52,7 @@ builder.Services.AddAuthentication(options =>
         ValidAudience = "http://localhost:3000", // Client -> HTTP
         ValidIssuer = "https://localhost:7253", // Serveur -> HTTPS
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8
-        .GetBytes("LooOOongue Phrase SiNoN �a ne Marchera PaAaAAAaAas !"))
+        .GetBytes("LooOOongue Phrase SiNoN Ça ne Marchera PaAaAAAaAas !"))
     };
 });
 
