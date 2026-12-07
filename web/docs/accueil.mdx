@@ -4,6 +4,8 @@ slug: /
 hide_table_of_contents: true
 ---
 
+import AbonnementAgenda from "@site/src/components/AbonnementAgenda";
+
 # Programmation Web Orientée Services
 
 ✅📚 Vous retrouverez sur ce site Web toutes les **notes de cours**, **laboratoires** et **TPs** pour le cours Programmation
@@ -24,32 +26,32 @@ n'hésitez pas à contacter Pierre-Olivier Brillant ou Philippe Martel sur Teams
         id: "po",
         label: "Pierre-Olivier",
         icon: "📅",
-        component: <MainDocsCalendar professorName="Pierre-Olivier" />,
+        component: <MainDocsCalendar professorName="Pierre-Olivier Brillant" />,
     },
     {
         id: "calendar-prof2",
         label: "Philippe",
         icon: "📅",
-        component: <MainDocsCalendar professorName="Philippe" />, 
+        component: <MainDocsCalendar professorName="Philippe Martel" />, 
     },
     {
         id: "schedule-po",
         label: "Horaire Pierre-Olivier",
         icon: "🧑‍🏫",
-        component: <WeeklySchedule
-            title="Horaire Pierre-Olivier"
-            data={require('./horaire-po.json')}
-        />,
+        component: <WeeklySchedule title="Horaire Pierre-Olivier" prof="po.brillant" />,
     },
     {
         id: "schedule-pm",
         label: "Horaire Philippe",
         icon: "🥸",
-        component: <WeeklySchedule
-            title="Horaire Philippe"
-            data={require('./horaire-pm.json')}
-        />
+        component: <WeeklySchedule title="Horaire Philippe" prof="philippe.martel" />
     }
     ]}
     defaultTabId="grid"
 />
+
+{/* Dates, horaires et agendas viennent du site du département (numeroCours dans config.js) : rien à recopier ici. */}
+
+### S'abonner au calendrier du cours
+
+<AbonnementAgenda />
