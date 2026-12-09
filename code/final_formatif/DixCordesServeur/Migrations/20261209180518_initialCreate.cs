@@ -3,12 +3,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
-
 namespace DixCordesServeur.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialSqlite : Migration
+    public partial class initialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -241,66 +239,6 @@ namespace DixCordesServeur.Migrations
                         principalTable: "Reactions",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.InsertData(
-                table: "AspNetRoles",
-                columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" },
-                values: new object[] { "1", "6012d293-bab4-4bb1-bfa4-268ca8af5e40", "moderator", "MODERATOR" });
-
-            migrationBuilder.InsertData(
-                table: "AspNetUsers",
-                columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[,]
-                {
-                    { "11111111-1111-1111-1111-111111111111", 0, "78417866-0585-4f0b-9ada-c5af1ae028c3", "a@a.a", false, false, null, "A@A.A", "ADMIN", "AQAAAAIAAYagAAAAEDIKbUYbjWY61KNmx16cm9jw4CD2WMAkqh0tlvRmdtzldXlOQTFN5yEATDXZpxVr9Q==", null, false, "ecd539fa-cdad-4ca5-95ef-0452a80c7ada", false, "admin" },
-                    { "11111111-1111-1111-1111-111111111112", 0, "fb786519-7cc3-4b54-a4f0-45182a17dfd9", "s@s.s", false, false, null, "S@S.S", "SUSSYFELLA", "AQAAAAIAAYagAAAAEPsEkmvp5kQzB9g1LyC5E7kkbYLtKq+hZKwF6ZTWiw8LiK5E+mu1CredXWPG8kkunA==", null, false, "fd136e2a-feb0-4bda-a32a-e14bc4c4bf07", false, "sussyfella" }
-                });
-
-            migrationBuilder.InsertData(
-                table: "Channels",
-                columns: new[] { "Id", "Name" },
-                values: new object[,]
-                {
-                    { 1, "général | 📢" },
-                    { 2, "école | 😴" },
-                    { 3, "nsfw | 🍑" }
-                });
-
-            migrationBuilder.InsertData(
-                table: "AspNetUserRoles",
-                columns: new[] { "RoleId", "UserId" },
-                values: new object[] { "1", "11111111-1111-1111-1111-111111111111" });
-
-            migrationBuilder.InsertData(
-                table: "Messages",
-                columns: new[] { "Id", "ChannelId", "SentAt", "Text", "UserId" },
-                values: new object[,]
-                {
-                    { 1, 1, new DateTime(2023, 5, 10, 20, 15, 27, 0, DateTimeKind.Unspecified), "eske qqun peut me donner les réponses de l'exam svp ?", "11111111-1111-1111-1111-111111111112" },
-                    { 2, 1, new DateTime(2023, 5, 10, 20, 15, 31, 0, DateTimeKind.Unspecified), "Tu n'auras droit qu'à un seul avertissement @sussyfella : tu n'as pas utilisé le bon salon.", "11111111-1111-1111-1111-111111111111" },
-                    { 3, 2, new DateTime(2023, 5, 10, 21, 41, 17, 0, DateTimeKind.Unspecified), "Comment on fait déjà pour juste permettre au proprio d'un objet de le supprimer ? (Dans l'exam)", "11111111-1111-1111-1111-111111111111" },
-                    { 4, 2, new DateTime(2023, 5, 10, 21, 42, 31, 0, DateTimeKind.Unspecified), "g pas été capable de faire ce num la non plu xd pg g eu une bonne note à l'intra", "11111111-1111-1111-1111-111111111112" },
-                    { 5, 3, new DateTime(2023, 5, 11, 18, 51, 2, 0, DateTimeKind.Unspecified), "huh 👉👈", "11111111-1111-1111-1111-111111111112" }
-                });
-
-            migrationBuilder.InsertData(
-                table: "Reactions",
-                columns: new[] { "Id", "FileName", "MessageId", "MimeType" },
-                values: new object[,]
-                {
-                    { 1, "11111111-1111-1111-1111-111111111111.png", 2, "image/png" },
-                    { 2, "11111111-1111-1111-1111-111111111112.png", 5, "image/png" }
-                });
-
-            migrationBuilder.InsertData(
-                table: "ReactionUser",
-                columns: new[] { "ReactionsId", "UsersId" },
-                values: new object[,]
-                {
-                    { 1, "11111111-1111-1111-1111-111111111112" },
-                    { 2, "11111111-1111-1111-1111-111111111111" },
-                    { 2, "11111111-1111-1111-1111-111111111112" }
                 });
 
             migrationBuilder.CreateIndex(

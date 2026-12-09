@@ -34,23 +34,6 @@ namespace DixCordesServeur.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Channels");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = "général | 📢"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "école | 😴"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = "nsfw | 🍑"
-                        });
                 });
 
             modelBuilder.Entity("DixCordesServeur.Models.Message", b =>
@@ -79,48 +62,6 @@ namespace DixCordesServeur.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Messages");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            ChannelId = 1,
-                            SentAt = new DateTime(2023, 5, 10, 20, 15, 27, 0, DateTimeKind.Unspecified),
-                            Text = "eske qqun peut me donner les réponses de l'exam svp ?",
-                            UserId = "11111111-1111-1111-1111-111111111112"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            ChannelId = 1,
-                            SentAt = new DateTime(2023, 5, 10, 20, 15, 31, 0, DateTimeKind.Unspecified),
-                            Text = "Tu n'auras droit qu'à un seul avertissement @sussyfella : tu n'as pas utilisé le bon salon.",
-                            UserId = "11111111-1111-1111-1111-111111111111"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            ChannelId = 2,
-                            SentAt = new DateTime(2023, 5, 10, 21, 41, 17, 0, DateTimeKind.Unspecified),
-                            Text = "Comment on fait déjà pour juste permettre au proprio d'un objet de le supprimer ? (Dans l'exam)",
-                            UserId = "11111111-1111-1111-1111-111111111111"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            ChannelId = 2,
-                            SentAt = new DateTime(2023, 5, 10, 21, 42, 31, 0, DateTimeKind.Unspecified),
-                            Text = "g pas été capable de faire ce num la non plu xd pg g eu une bonne note à l'intra",
-                            UserId = "11111111-1111-1111-1111-111111111112"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            ChannelId = 3,
-                            SentAt = new DateTime(2023, 5, 11, 18, 51, 2, 0, DateTimeKind.Unspecified),
-                            Text = "huh 👉👈",
-                            UserId = "11111111-1111-1111-1111-111111111112"
-                        });
                 });
 
             modelBuilder.Entity("DixCordesServeur.Models.Reaction", b =>
@@ -145,22 +86,6 @@ namespace DixCordesServeur.Migrations
                     b.HasIndex("MessageId");
 
                     b.ToTable("Reactions");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            FileName = "11111111-1111-1111-1111-111111111111.png",
-                            MessageId = 2,
-                            MimeType = "image/png"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            FileName = "11111111-1111-1111-1111-111111111112.png",
-                            MessageId = 5,
-                            MimeType = "image/png"
-                        });
                 });
 
             modelBuilder.Entity("DixCordesServeur.Models.User", b =>
@@ -225,40 +150,6 @@ namespace DixCordesServeur.Migrations
                         .HasDatabaseName("UserNameIndex");
 
                     b.ToTable("AspNetUsers", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = "11111111-1111-1111-1111-111111111111",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "78417866-0585-4f0b-9ada-c5af1ae028c3",
-                            Email = "a@a.a",
-                            EmailConfirmed = false,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "A@A.A",
-                            NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEDIKbUYbjWY61KNmx16cm9jw4CD2WMAkqh0tlvRmdtzldXlOQTFN5yEATDXZpxVr9Q==",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "ecd539fa-cdad-4ca5-95ef-0452a80c7ada",
-                            TwoFactorEnabled = false,
-                            UserName = "admin"
-                        },
-                        new
-                        {
-                            Id = "11111111-1111-1111-1111-111111111112",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "fb786519-7cc3-4b54-a4f0-45182a17dfd9",
-                            Email = "s@s.s",
-                            EmailConfirmed = false,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "S@S.S",
-                            NormalizedUserName = "SUSSYFELLA",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPsEkmvp5kQzB9g1LyC5E7kkbYLtKq+hZKwF6ZTWiw8LiK5E+mu1CredXWPG8kkunA==",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "fd136e2a-feb0-4bda-a32a-e14bc4c4bf07",
-                            TwoFactorEnabled = false,
-                            UserName = "sussyfella"
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -285,15 +176,6 @@ namespace DixCordesServeur.Migrations
                         .HasDatabaseName("RoleNameIndex");
 
                     b.ToTable("AspNetRoles", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = "1",
-                            ConcurrencyStamp = "6012d293-bab4-4bb1-bfa4-268ca8af5e40",
-                            Name = "moderator",
-                            NormalizedName = "MODERATOR"
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -377,13 +259,6 @@ namespace DixCordesServeur.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            UserId = "11111111-1111-1111-1111-111111111111",
-                            RoleId = "1"
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
@@ -418,23 +293,6 @@ namespace DixCordesServeur.Migrations
                     b.HasIndex("UsersId");
 
                     b.ToTable("ReactionUser");
-
-                    b.HasData(
-                        new
-                        {
-                            ReactionsId = 1,
-                            UsersId = "11111111-1111-1111-1111-111111111112"
-                        },
-                        new
-                        {
-                            ReactionsId = 2,
-                            UsersId = "11111111-1111-1111-1111-111111111111"
-                        },
-                        new
-                        {
-                            ReactionsId = 2,
-                            UsersId = "11111111-1111-1111-1111-111111111112"
-                        });
                 });
 
             modelBuilder.Entity("DixCordesServeur.Models.Message", b =>
