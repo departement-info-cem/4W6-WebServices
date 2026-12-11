@@ -51,92 +51,138 @@ public static class DatabaseSeeder
             }
         }
 
-        Channel generalChannel = await context.Channels.FirstOrDefaultAsync(channel => channel.Id == 1) ?? new Channel
+        Channel? generalChannel = await context.Channels.FirstOrDefaultAsync(channel => channel.Id == 1);
+        if (generalChannel is null) {
+            generalChannel = new Channel
+            {
+                Id = 1,
+                Name = "général | 📢"
+            };
+            context.Channels.Add(generalChannel);
+        }
+
+        Channel? ecoleChannel = await context.Channels.FirstOrDefaultAsync(channel => channel.Id == 2);
+        if (ecoleChannel is null)
         {
-            Id = 1,
-            Name = "général | 📢"
-        };
+            ecoleChannel = new Channel
+            {
+                Id = 2,
+                Name = "école | 😴"
+            };
+            context.Channels.Add(ecoleChannel);
+        }
 
-        Channel ecoleChannel = await context.Channels.FirstOrDefaultAsync(channel => channel.Id == 2) ?? new Channel
+        Channel? nsfwChannel = await context.Channels.FirstOrDefaultAsync(channel => channel.Id == 3);
+        if (nsfwChannel is null)
         {
-            Id = 2,
-            Name = "école | 😴"
-        };
+            nsfwChannel = new Channel
+            {
+                Id = 3,
+                Name = "nsfw | 🍑"
+            };
+            context.Channels.Add(nsfwChannel);
+        }
 
-        Channel nsfwChannel = await context.Channels.FirstOrDefaultAsync(channel => channel.Id == 3) ?? new Channel
+
+        Message? m1 = await context.Messages.FirstOrDefaultAsync(message => message.Id == 1);
+        if (m1 is null)
         {
-            Id = 3,
-            Name = "nsfw | 🍑"
-        };
+            m1 = new Message
+            {
+                Id = 1,
+                Text = "eske qqun peut me donner les réponses de l'exam svp ?",
+                SentAt = new DateTime(2023, 5, 10, 20, 15, 27),
+                Channel = generalChannel,
+                User = susUser
+            };
+            context.Messages.Add(m1);
+        }
 
-        context.Channels.AddRange(new[] { generalChannel, ecoleChannel, nsfwChannel });
-
-
-        Message m1 = await context.Messages.FirstOrDefaultAsync(message => message.Id == 1) ?? new Message
+        Message? m2 = await context.Messages.FirstOrDefaultAsync(message => message.Id == 2);
+        if (m2 is null)
         {
-            Id = 1,
-            Text = "eske qqun peut me donner les réponses de l'exam svp ?",
-            SentAt = new DateTime(2023, 5, 10, 20, 15, 27),
-            Channel = generalChannel,
-            User = susUser
-        };
+            m2 = new Message
+            {
+                Id = 2,
+                Text = "Tu n'auras droit qu'à un seul avertissement @sussyfella : tu n'as pas utilisé le bon salon.",
+                SentAt = new DateTime(2023, 5, 10, 20, 15, 31),
+                Channel = generalChannel,
+                User = adminUser
+            };
+            context.Messages.Add(m2);
+        }
 
-        Message m2 = await context.Messages.FirstOrDefaultAsync(message => message.Id == 2) ?? new Message
+        Message? m3 = await context.Messages.FirstOrDefaultAsync(message => message.Id == 3);
+        if (m3 is null)
         {
-            Id = 2,
-            Text = "Tu n'auras droit qu'à un seul avertissement @sussyfella : tu n'as pas utilisé le bon salon.",
-            SentAt = new DateTime(2023, 5, 10, 20, 15, 31),
-            Channel = generalChannel,
-            User = adminUser
-        };
+            m3 = new Message
+            {
+                Id = 3,
+                Text = "Comment on fait déjà pour juste permettre au proprio d'un objet de le supprimer ? (Dans l'exam)",
+                SentAt = new DateTime(2023, 5, 10, 21, 41, 17),
+                Channel = ecoleChannel,
+                User = adminUser
+            };
+            context.Messages.Add(m3);
+        }
 
-        Message m3 = await context.Messages.FirstOrDefaultAsync(message => message.Id == 3) ?? new Message
+        Message? m4 = await context.Messages.FirstOrDefaultAsync(message => message.Id == 4);
+        if (m4 is null)
         {
-            Id = 3,
-            Text = "Comment on fait déjà pour juste permettre au proprio d'un objet de le supprimer ? (Dans l'exam)",
-            SentAt = new DateTime(2023, 5, 10, 21, 41, 17),
-            Channel = ecoleChannel,
-            User = adminUser
-        };
+            m4 = new Message
+            {
+                Id = 4,
+                Text = "g pas été capable de faire ce num la non plu xd pg g eu une bonne note à l'intra",
+                SentAt = new DateTime(2023, 5, 10, 21, 42, 31),
+                Channel = ecoleChannel,
+                User = susUser
+            };
+            context.Messages.Add(m4);
+        }
 
-        Message m4 = await context.Messages.FirstOrDefaultAsync(message => message.Id == 4) ?? new Message
+        Message? m5 = await context.Messages.FirstOrDefaultAsync(message => message.Id == 5);
+        if (m5 is null)
         {
-            Id = 4,
-            Text = "g pas été capable de faire ce num la non plu xd pg g eu une bonne note à l'intra",
-            SentAt = new DateTime(2023, 5, 10, 21, 42, 31),
-            Channel = ecoleChannel,
-            User = susUser
-        };
+            m5 = new Message
+            {
+                Id = 5,
+                Text = "huh 👉👈",
+                SentAt = new DateTime(2023, 5, 11, 18, 51, 2),
+                Channel = nsfwChannel,
+                User = susUser
+            };
+            context.Messages.Add(m5);
+        }
 
-        Message m5 = await context.Messages.FirstOrDefaultAsync(message => message.Id == 5) ?? new Message
+        Reaction? r1 = await context.Reactions.FirstOrDefaultAsync(reaction => reaction.Id == 1);
+        if (r1 is null)
         {
-            Id = 5,
-            Text = "huh 👉👈",
-            SentAt = new DateTime(2023, 5, 11, 18, 51, 2),
-            Channel = nsfwChannel,
-            User = susUser
-        };
-        context.Messages.AddRange(new[] { m1, m2, m3, m4, m5 });
+            r1 = new Reaction
+            {
+                Id = 1,
+                FileName = "11111111-1111-1111-1111-111111111111.png",
+                MimeType = "image/png",
+                Message = m2
+            };
+            r1.Users.Add(susUser);
+            context.Reactions.Add(r1);
+        }
 
-        Reaction r1 = await context.Reactions.FirstOrDefaultAsync(reaction => reaction.Id == 1) ?? new Reaction
+        Reaction? r2 = await context.Reactions.FirstOrDefaultAsync(reaction => reaction.Id == 2);
+        if (r2 is null)
         {
-            Id = 1,
-            FileName = "11111111-1111-1111-1111-111111111111.png",
-            MimeType = "image/png",
-            Message = m2
-        };
-        r1.Users.Add(susUser);
+            r2 = new Reaction
+            {
+                Id = 2,
+                FileName = "11111111-1111-1111-1111-111111111112.png",
+                MimeType = "image/png",
+                Message = m5
+            };
 
-        Reaction r2 = await context.Reactions.FirstOrDefaultAsync(reaction => reaction.Id == 2) ?? new Reaction
-        {
-            Id = 2,
-            FileName = "11111111-1111-1111-1111-111111111112.png",
-            MimeType = "image/png",
-            Message = m5
-        };
-        r2.Users.AddRange(new[] { susUser, adminUser });
+            r2.Users.AddRange(new[] { susUser, adminUser });
+            context.Reactions.Add(r2);
+        }
 
-        context.Reactions.AddRange(new[] { r1, r2 });
 
         await context.SaveChangesAsync();
     }
