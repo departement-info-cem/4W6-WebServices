@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using DixCordesServeur.Models;
+using System.Data.Common;
 
 namespace DixCordesServeur.Data;
 
@@ -12,8 +13,22 @@ public static class DatabaseSeeder
 
         var context = scope.ServiceProvider.GetRequiredService<DixCordesServeurContext>();
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
         await context.Database.MigrateAsync();
+
+        IdentityRole? moderateurRole = await roleManager.FindByIdAsync("1");
+        if(moderateurRole is null)
+        {
+            moderateurRole = new IdentityRole { Id = "1", Name = "moderator" };
+            IdentityResult result = await roleManager.CreateAsync(moderateurRole);
+            if(!result.Succeeded)
+            {
+                string errors = string.Join(", ", result.Errors.Select(errors => errors.Description));
+                throw new InvalidOperationException($"Impossible de créer le rôle 'moderator' : {errors}");
+            }
+
+        }
 
         User? adminUser = await userManager.FindByIdAsync("11111111-1111-1111-1111-111111111111");
         if (adminUser is null)
@@ -31,6 +46,7 @@ public static class DatabaseSeeder
                 string errors = string.Join(", ", result.Errors.Select(error => error.Description));
                 throw new InvalidOperationException($"Impossible de créer l'utilisateur 'admin' : {errors}");
             }
+            await userManager.AddToRoleAsync(adminUser, "moderator");
         }
 
         User? susUser = await userManager.FindByIdAsync("11111111-1111-1111-1111-111111111112");
